@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rate My Quote — Is Your Trade Quote Fair?</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B1D3A;
+    --teal: #00B4A0;
+    --teal-dark: #009485;
+    --amber: #F5A623;
+    --cream: #FAF7F2;
+    --cream-dark: #F0EBE3;
+    --slate: #4A5568;
+    --light-teal: #E6FAF7;
+    --red-soft: #E8574A;
+    --green-soft: #2ECC71;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--navy);
+    background: var(--cream);
+    overflow-x: hidden;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 48px;
+    background: var(--navy);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 26px;
+    color: white;
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--teal); }
+  nav ul { display: flex; list-style: none; gap: 32px; }
+  nav ul li a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  nav ul li a:hover { color: white; }
+  .nav-cta {
+    background: var(--teal);
+    color: white !important;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: 600 !important;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--teal-dark); }
+
+  .hero {
+    padding: 100px 48px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+  }
+  .hero h1 .highlight {
+    color: var(--teal);
+    position: relative;
+  }
+  .hero h1 .highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: rgba(0, 180, 160, 0.2);
+    border-radius: 4px;
+  }
+  .hero p {
+    font-size: 19px;
+    color: var(--slate);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    max-width: 480px;
+  }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--teal);
+    color: white;
+    padding: 16px 36px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(0, 180, 160, 0.3);
+  }
+  .hero-cta:hover {
+    background: var(--teal-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 28px rgba(0, 180, 160, 0.4);
+  }
+  .hero-cta svg { transition: transform 0.2s; }
+  .hero-cta:hover svg { transform: translateX(3px); }
+  .hero-trust {
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--slate);
+    font-size: 14px;
+  }
+  .hero-trust svg { flex-shrink: 0; }
+
+  .hero-visual { position: relative; }
+  .mock-card {
+    background: white;
+    border-radius: 20px;
+    padding: 36px;
+    box-shadow: 0 20px 60px rgba(11, 29, 58, 0.12), 0 1px 3px rgba(0,0,0,0.06);
+    transform: rotate(1.5deg);
+    transition: transform 0.4s;
+  }
+  .mock-card:hover { transform: rotate(0deg); }
+  .mock-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--cream);
+  }
+  .mock-card-title {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .mock-card-subtitle { font-size: 13px; color: var(--slate); }
+  .mock-grade {
+    width: 64px;
+    height: 64px;
+    background: var(--light-teal);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--teal);
+  }
+  .mock-rows { display: flex; flex-direction: column; gap: 14px; }
+  .mock-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--cream);
+    border-radius: 10px;
+  }
+  .mock-row-label { font-size: 14px; font-weight: 500; }
+  .mock-row-score { display: flex; gap: 4px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #DDD; }
+  .dot.green { background: var(--green-soft); }
+  .dot.amber { background: var(--amber); }
+  .dot.red { background: var(--red-soft); }
+  .mock-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 20px;
+    padding: 8px 14px;
+    background: #FFF8EC;
+    border: 1px solid #F5D89A;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #8B6914;
+  }
+  .float-tag {
+    position: absolute;
+    background: white;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    animation: float 3s ease-in-out infinite;
+  }
+  .float-tag.tag1 { top: -16px; right: -12px; color: var(--green-soft); }
+  .float-tag.tag2 { bottom: 30px; left: -24px; color: var(--amber); animation-delay: 1.5s; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .how-section {
+    background: var(--navy);
+    padding: 100px 48px;
+    color: white;
+  }
+  .section-label {
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .how-section h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 60px;
+    max-width: 600px;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .step {
+    padding: 36px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: background 0.3s;
+  }
+  .step:hover { background: rgba(255,255,255,0.08); }
+  .step-number {
+    font-family: 'Fraunces', serif;
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--teal);
+    opacity: 0.4;
+    margin-bottom: 16px;
+  }
+  .step h3 { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+  .step p { font-size: 15px; color: rgba(255,255,255,0.65); line-height: 1.7; }
+
+  .features-section {
+    padding: 100px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .features-section h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 60px;
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .feature-card {
+    padding: 36px;
+    border-radius: 16px;
+    background: white;
+    border: 1px solid var(--cream-dark);
+    transition: all 0.3s;
+  }
+  .feature-card:hover {
+    box-shadow: 0 8px 32px rgba(11, 29, 58, 0.08);
+    transform: translateY(-2px);
+  }
+  .feature-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 24px;
+  }
+  .feature-icon.blue { background: #E8F4FD; }
+  .feature-icon.green { background: var(--light-teal); }
+  .feature-icon.amber { background: #FFF3E0; }
+  .feature-icon.red { background: #FDECEB; }
+  .feature-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+  .feature-card p { font-size: 15px; color: var(--slate); line-height: 1.7; }
+
+  .pricing-section {
+    padding: 100px 48px;
+    background: white;
+    text-align: center;
+  }
+  .pricing-section h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .pricing-section .subhead {
+    font-size: 17px;
+    color: var(--slate);
+    margin-bottom: 60px;
+  }
+  .pricing-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .price-card {
+    padding: 40px 32px;
+    border-radius: 16px;
+    border: 2px solid var(--cream-dark);
+    background: var(--cream);
+    position: relative;
+  }
+  .price-card.featured {
+    border-color: var(--teal);
+    background: var(--light-teal);
+    transform: scale(1.04);
+  }
+  .price-card .tier-label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    color: var(--slate);
+    margin-bottom: 8px;
+  }
+  .price-card .tier-range {
+    font-size: 14px;
+    color: var(--slate);
+    margin-bottom: 20px;
+  }
+  .price-card .price {
+    font-family: 'Fraunces', serif;
+    font-size: 44px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .price-card .price-note {
+    font-size: 13px;
+    color: var(--slate);
+    margin-bottom: 28px;
+  }
+  .price-card .price-cta {
+    display: block;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .price-card .price-cta.primary {
+    background: var(--teal);
+    color: white;
+  }
+  .price-card .price-cta.primary:hover { background: var(--teal-dark); }
+  .price-card .price-cta.outline {
+    background: transparent;
+    color: var(--navy);
+    border: 2px solid var(--navy);
+  }
+  .price-card .price-cta.outline:hover {
+    background: var(--navy);
+    color: white;
+  }
+  .popular-tag {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--teal);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 5px 14px;
+    border-radius: 20px;
+  }
+
+  .story-section {
+    padding: 100px 48px;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .story-section blockquote {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 26px;
+    line-height: 1.5;
+    color: var(--navy);
+    margin-bottom: 24px;
+  }
+  .story-section .story-body {
+    font-size: 16px;
+    color: var(--slate);
+    line-height: 1.8;
+    text-align: left;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .final-cta-section {
+    padding: 100px 48px;
+    background: var(--navy);
+    text-align: center;
+    color: white;
+  }
+  .final-cta-section h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .final-cta-section p {
+    font-size: 17px;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 40px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .final-cta-section .hero-cta { font-size: 18px; padding: 18px 44px; }
+
+  footer {
+    padding: 40px 48px;
+    background: #071428;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: rgba(255,255,255,0.4);
+    font-size: 13px;
+  }
+  footer .logo { font-size: 20px; }
+  footer a { color: rgba(255,255,255,0.5); text-decoration: none; }
+  footer a:hover { color: white; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding: 60px 24px; }
+    .hero h1 { font-size: 38px; }
+    .hero-visual { display: none; }
+    .steps { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr; }
+    .pricing-cards { grid-template-columns: 1fr; max-width: 360px; }
+    .price-card.featured { transform: scale(1); }
+    nav { padding: 16px 24px; }
+    nav ul { display: none; }
+    .how-section, .features-section, .pricing-section, .story-section, .final-cta-section { padding: 60px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Rate My <span>Quote</span></div>
+  <ul>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#features">What You Get</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div>
+    <h1>Not sure if your trade quote is <span class="highlight">fair?</span></h1>
+    <p>Upload your quote and get a report card — AI-powered due diligence and an experienced tradesperson's review, including the questions you should be asking.</p>
+    <a href="#" class="hero-cta">
+      Rate My Quote
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <div class="hero-trust">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Informational service only — we help you ask the right questions
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="mock-card">
+      <div class="mock-card-header">
+        <div>
+          <div class="mock-card-title">Roof Repair — Smith Roofing Ltd</div>
+          <div class="mock-card-subtitle">Submitted 2 hours ago &bull; Surrey</div>
+        </div>
+        <div class="mock-grade">B+</div>
+      </div>
+      <div class="mock-rows">
+        <div class="mock-row">
+          <span class="mock-row-label">Company Checks</span>
+          <div class="mock-row-score">
+            <span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot"></span>
+          </div>
+        </div>
+        <div class="mock-row">
+          <span class="mock-row-label">Price Assessment</span>
+          <div class="mock-row-score">
+            <span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot amber"></span><span class="dot"></span>
+          </div>
+        </div>
+        <div class="mock-row">
+          <span class="mock-row-label">Quote Completeness</span>
+          <div class="mock-row-score">
+            <span class="dot green"></span><span class="dot green"></span><span class="dot amber"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+        </div>
+        <div class="mock-row">
+          <span class="mock-row-label">Expert Review</span>
+          <div class="mock-row-score">
+            <span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot"></span>
+          </div>
+        </div>
+      </div>
+      <div class="mock-badge">&#9889; 3 questions to ask before accepting</div>
+    </div>
+    <div class="float-tag tag1">&#10003; Companies House verified</div>
+    <div class="float-tag tag2">&#9888; No material breakdown</div>
+  </div>
+</section>
+
+<section class="how-section" id="how">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label">How It Works</div>
+    <h2>From quote to confidence in three steps</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">01</div>
+        <h3>Upload Your Quote</h3>
+        <p>Snap a photo, upload a PDF, or paste the text — even if it's just a WhatsApp message. Tell us the job type and your location.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">02</div>
+        <h3>AI Due Diligence</h3>
+        <p>We check Companies House, review sites, and price benchmarks. Within minutes you'll get an instant preliminary report on the company and the quote.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">03</div>
+        <h3>Expert Review</h3>
+        <p>An experienced tradesperson in the relevant field reviews your quote and writes up the questions you should be asking before you commit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features-section" id="features">
+  <div class="section-label">Your Report Card</div>
+  <h2>Everything you need to decide with confidence</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon blue">&#127970;</div>
+      <h3>Company Checks</h3>
+      <p>Companies House registration, filing history, director details, how long they've been trading, and aggregated reviews from Checkatrade, Trustpilot, Google, and more.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon green">&#128176;</div>
+      <h3>Price Assessment</h3>
+      <p>How your quote compares to typical ranges for similar work in your area. We flag if it looks high, low, or about right — so you can ask the right follow-up questions.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon amber">&#128203;</div>
+      <h3>Quote Quality</h3>
+      <p>Does the quote include a scope of work? Materials breakdown? Timeline? Payment terms? We flag what's missing and tell you what to ask for before signing anything.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon red">&#128295;</div>
+      <h3>Expert Questions</h3>
+      <p>A qualified tradesperson reviews your quote and gives you specific questions to go back with. Not advice on what to do — just the questions that help you make your own informed decision.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pricing-section" id="pricing">
+  <div class="section-label">Simple Pricing</div>
+  <h2>Pay based on your quote value</h2>
+  <p class="subhead">The bigger the job, the more there is to check. One payment per quote.</p>
+  <div class="pricing-cards">
+    <div class="price-card">
+      <div class="tier-label">Starter</div>
+      <div class="tier-range">Quotes under &pound;2,000</div>
+      <div class="price">&pound;9.99</div>
+      <div class="price-note">per quote review</div>
+      <a href="#" class="price-cta outline">Get Started</a>
+    </div>
+    <div class="price-card featured">
+      <div class="popular-tag">Most Popular</div>
+      <div class="tier-label">Standard</div>
+      <div class="tier-range">Quotes &pound;2,000 — &pound;10,000</div>
+      <div class="price">&pound;19.99</div>
+      <div class="price-note">per quote review</div>
+      <a href="#" class="price-cta primary">Get Started</a>
+    </div>
+    <div class="price-card">
+      <div class="tier-label">Major Works</div>
+      <div class="tier-range">Quotes over &pound;10,000</div>
+      <div class="price">&pound;39.99</div>
+      <div class="price-note">per quote review</div>
+      <a href="#" class="price-cta outline">Get Started</a>
+    </div>
+  </div>
+</section>
+
+<section class="story-section">
+  <div class="section-label">Why We Built This</div>
+  <blockquote>"A roofer told me I needed to replace my entire roof for &pound;5,000. Turns out it was an &pound;800 fix."</blockquote>
+  <div class="story-body">
+    That's the real story behind Rate My Quote. The founder didn't need someone to say "no" to the roofer — they just needed someone who knew enough to ask: "Can you explain why you wouldn't just replace the valley?"
+    <br><br>
+    One question. That's all it took. And that's what Rate My Quote gives you — the questions you didn't know to ask, backed by data you didn't know where to find. We're not surveyors. We're not here to tell you what to do. We're here to make sure you walk into every conversation with a tradesperson feeling informed and confident.
+  </div>
+</section>
+
+<section class="final-cta-section">
+  <h2>Got a quote? Let's rate it.</h2>
+  <p>Upload your quote in under 60 seconds. Get your AI report instantly, and your expert review within 24 hours.</p>
+  <a href="#" class="hero-cta">
+    Rate My Quote Now
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </a>
+</section>
+
+<footer>
+  <div class="logo">Rate My <span>Quote</span></div>
+  <div>
+    <a href="#">Terms</a> &nbsp;&middot;&nbsp; <a href="#">Privacy</a> &nbsp;&middot;&nbsp; <a href="#">Disclaimer</a>
+  </div>
+  <div>&copy; 2026 Rate My Quote Ltd. Informational service only.</div>
+</footer>
+
+</body>
+</html>
